@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node_modules/.bin/vite --host 0.0.0.0 --port 5173",
-    "build": "node_modules/.bin/tsc --noEmit && node_modules/.bin/vite build",
-    "lint": "node_modules/.bin/eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "build": "bash scripts/build.sh",
+    "lint": "bash scripts/lint.sh",
     "preview": "node_modules/.bin/vite preview",
-    "test": "node_modules/.bin/vitest run --reporter=junit --outputFile=.agentsphere/reports/junit.xml"
+    "test": "bash scripts/test.sh"
   },
   "dependencies": {
     "react": "^18.3.1",
