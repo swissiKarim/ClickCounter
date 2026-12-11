@@ -1,5 +1,6 @@
 schemaVersion: 4
-rationale: 'greenfield: derived from requirement (deterministic)'
+rationale: Vite + React + TypeScript frontend scaffold with dev-server service for
+  UI/API scenarios
 components:
 - name: app
   path: .
@@ -10,6 +11,7 @@ components:
   - npm run build
   - npm run lint
   - npm test
+  - node_modules/.bin/tsc --noEmit
   verifySlots:
     build:
       command: npm run build
@@ -20,12 +22,15 @@ components:
     test:
       command: npm test
       source: platform_default
-  artifacts_ignore: []
+  artifacts_ignore:
+  - node_modules/
+  - dist/
 definition_of_done:
-- npm run build läuft ohne Fehler
-- npm run lint läuft ohne Fehler
-- npm test läuft ohne Fehler
-- GET / antwortet auf Port 5173 (Dienst web)
+- npm run build passes
+- npm run lint passes without warnings
+- tsc --noEmit exits with code 0
+- npm test passes all unit tests
+- GET / responds on port 5173
 network:
   needs: []
 services:
