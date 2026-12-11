@@ -11,6 +11,7 @@ components:
   - npm run build
   - npm run lint
   - npm test
+  - bash scripts/verify.sh
   verifySlots:
     build:
       command: npm run build
@@ -25,9 +26,7 @@ components:
   - node_modules/
   - dist/
 definition_of_done:
-- npm run build passes
-- npm run lint passes without warnings
-- npm test passes all unit tests
+- bash scripts/verify.sh passes
 - GET / responds on port 5173
 network:
   needs: []
