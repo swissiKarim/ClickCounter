@@ -1,6 +1,6 @@
 schemaVersion: 4
-rationale: Vite + React + TypeScript frontend scaffold with dev server service for
-  ui/cli scenarios
+rationale: Vite + React + TypeScript frontend scaffold; single verify script installs
+  deps then runs build/lint/test
 components:
 - name: app
   path: .
@@ -11,7 +11,7 @@ components:
   - npm run build
   - npm run lint
   - npm test
-  - npm install
+  - npm run verify
   verifySlots:
     build:
       command: npm run build
@@ -26,9 +26,7 @@ components:
   - node_modules/
   - dist/
 definition_of_done:
-- npm run build läuft ohne Fehler (tsc --noEmit + vite build)
-- npm run lint läuft ohne Fehler
-- npm test läuft ohne Fehler (4 unit tests green)
+- npm run verify läuft ohne Fehler (install + tsc + vite build + eslint + vitest)
 - GET / antwortet auf Port 5173 (Dienst web)
 network:
   needs: []
