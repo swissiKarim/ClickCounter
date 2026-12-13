@@ -3,7 +3,7 @@ import subprocess
 import json
 
 result = subprocess.run(
-    ["npx", "tsc", "--noEmit"],
+    ["./node_modules/.bin/tsc", "--noEmit"],
     capture_output=True,
     text=True,
     cwd="/workspace",
