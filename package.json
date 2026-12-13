@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "./node_modules/.bin/vite --host 0.0.0.0 --port 5173",
-    "build": "./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vite build",
-    "lint": "./node_modules/.bin/eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "build": "[ -d node_modules ] || npm install && ./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vite build",
+    "lint": "[ -d node_modules ] || npm install && ./node_modules/.bin/eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "./node_modules/.bin/vite preview",
-    "test": "./node_modules/.bin/vitest run --reporter=junit --outputFile=.agentsphere/reports/junit.xml",
+    "test": "[ -d node_modules ] || npm install && mkdir -p .agentsphere/reports && ./node_modules/.bin/vitest run --reporter=junit --outputFile=.agentsphere/reports/junit.xml",
     "verify": "bash scripts/verify.sh"
   },
   "dependencies": {
