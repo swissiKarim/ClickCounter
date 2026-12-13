@@ -1,6 +1,6 @@
 schemaVersion: 4
 rationale: Vite + React + TypeScript frontend scaffold with dev server service for
-  api/ui scenarios
+  ui/cli scenarios
 components:
 - name: app
   path: .
@@ -11,6 +11,7 @@ components:
   - npm run build
   - npm run lint
   - npm test
+  - npm install
   verifySlots:
     build:
       command: npm run build
